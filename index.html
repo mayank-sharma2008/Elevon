@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELEVON — High Calories. Zero Compromise.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF2E00',
+                        'primary-dark': '#CC2500',
+                        accent: '#00E5FF',
+                        dark: '#0F172A',
+                        'dark-mid': '#1E293B',
+                        'dark-light': '#334155',
+                        light: '#F8FAFC',
+                        muted: '#94A3B8',
+                    },
+                    fontFamily: {
+                        display: ['Anton', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; }
+        .font-display { font-family: 'Anton', sans-serif; }
+
+        ::selection { background-color: #FF2E00; color: #fff; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Page transition */
+        #app { opacity: 1; transition: opacity 0.2s ease; }
+        #app.fade-out { opacity: 0; }
+
+        /* Custom animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(255,46,0,0.4); }
+            50% { box-shadow: 0 0 0 10px rgba(255,46,0,0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .animate-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+        .animate-fade-in { animation: fadeIn 0.4s ease-out forwards; }
+        .animate-slide-right { animation: slideInRight 0.3s ease-out forwards; }
+        .animate-slide-left { animation: slideInLeft 0.3s ease-out forwards; }
+        .animate-float { animation: float 3s ease-in-out infinite; }
+        .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #FF2E00, #00E5FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Hero overlay */
+        .hero-overlay {
+            background: linear-gradient(to top, rgba(15,23,42,0.95), rgba(15,23,42,0.4), rgba(15,23,42,0.3));
+        }
+
+        /* Toast */
+        .toast {
+            animation: fadeInUp 0.3s ease-out, fadeIn 0.3s ease-out;
+        }
+        .toast-exit {
+            animation: fadeIn 0.3s ease-out reverse forwards;
+        }
+
+        /* Scroll-triggered */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.7s ease; }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Progress bar */
+        .progress-fill {
+            transition: width 0.5s ease;
+        }
+
+        /* Product card hover */
+        .product-card { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+
+        /* Button shine */
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+            transform: rotate(30deg);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+        .btn-shine:hover::after { left: 100%; }
+
+        /* Accordion */
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+        .faq-answer.open { max-height: 500px; }
+
+        /* Tab underline */
+        .tab-active { border-bottom: 2px solid #FF2E00; color: #FF2E00; }
+
+        /* Flavor swatch */
+        .flavor-swatch { transition: transform 0.2s, box-shadow 0.2s; }
+        .flavor-swatch:hover, .flavor-swatch.active { transform: scale(1.2); box-shadow: 0 0 0 3px #FF2E00; }
+
+        input:focus, textarea:focus, select:focus { outline: none; border-color: #FF2E00; box-shadow: 0 0 0 3px rgba(255,46,0,0.15); }
+    </style>
+</head>
+<body class="font-body bg-light text-dark antialiased">
+
+<!-- Toast Container -->
+<div id="toast-container" class="fixed top-24 right-4 z-[100] flex flex-col gap-2"></div>
+
+<!-- Announcement Bar -->
+<div id="announcement-bar" class="bg-dark text-white py-2 px-4 text-center text-xs sm:text-sm font-medium tracking-wide z-50 relative">
+    <span class="text-accent font-semibold">Free shipping</span> on orders above ₹2499
+    <span class="mx-2 opacity-40">|</span>
+    <span class="text-accent font-semibold">30-day</span> taste guarantee
+    <button onclick="document.getElementById('announcement-bar').style.display='none'" class="absolute right-3 top-1/2 -translate-y-1/2 text-white/50 hover:text-white transition-colors">
+        <iconify-icon icon="lucide:x" width="14"></iconify-icon>
+    </button>
+</div>
+
+<!-- Header -->
+<header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20">
+            <!-- Logo -->
+            <a href="#home" class="flex items-center gap-1 group" onclick="navigate('home')">
+                <span class="font-display text-2xl sm:text-3xl tracking-tight text-dark">ELEV<span class="text-primary group-hover:text-accent transition-colors duration-300">O</span>N</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse-glow mt-1"></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="#shop" onclick="navigate('shop')" class="nav-link text-sm font-medium text-dark/70 hover:text-primary transition-colors">Shop</a>
+                <a href="#shop" onclick="navigate('shop'); setTimeout(()=>filterByBadge('Best Seller'),100)" class="nav-link text-sm font-medium text-dark/70 hover:text-primary transition-colors">Best Sellers</a>
+                <a href="#shop" onclick="navigate('shop')" class="nav-link text-sm font-medium text-dark/70 hover:text-primary transition-colors">Build Your Stack</a>
+                <a href="#blog" onclick="navigate('blog')" class="nav-link text-sm font-medium text-dark/70 hover:text-primary transition-colors">Learn</a>
+                <a href="#about" onclick="navigate('about')" class="nav-link text-sm font-medium text-dark/70 hover:text-primary transition-colors">About</a>
+            </nav>
+
+            <!-- Utility -->
+            <div class="flex items-center gap-3 sm:gap-4">
+                <button onclick="toggleSearch()" class="p-2 text-dark/60 hover:text-primary transition-colors">
+                    <iconify-icon icon="lucide:search" width="20"></iconify-icon>
+                </button>
+                <a href="#account" onclick="navigate('account')" class="p-2 text-dark/60 hover:text-primary transition-colors hidden sm:block">
+                    <iconify-icon icon="lucide:user" width="20"></iconify-icon>
+                </a>
+                <button onclick="toggleMiniCart()" class="p-2 text-dark/60 hover:text-primary transition-colors relative">
+                    <iconify-icon icon="lucide:shopping-bag" width="20"></iconify-icon>
+                    <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-primary text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center transition-transform duration-300 scale-0">0</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="p-2 text-dark/60 hover:text-primary transition-colors lg:hidden">
+                    <iconify-icon icon="lucide:menu" width="22"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- Search Overlay -->
+<div id="search-overlay" class="fixed inset-0 z-50 bg-dark/80 backdrop-blur-sm hidden" onclick="toggleSearch()">
+    <div class="max-w-2xl mx-auto mt-32 px-4" onclick="event.stopPropagation()">
+        <div class="bg-white rounded-2xl p-2 shadow-2xl">
+            <div class="flex items-center gap-3 px-4">
+                <iconify-icon icon="lucide:search" width="22" class="text-muted"></iconify-icon>
+                <input id="search-input" type="text" placeholder="Search high-calorie fuel..." class="w-full py-4 text-lg font-light border-0 focus:ring-0 focus:outline-none" oninput="handleSearch(this.value)">
+                <button onclick="toggleSearch()" class="text-muted hover:text-dark">
+                    <iconify-icon icon="lucide:x" width="22"></iconify-icon>
+                </button>
+            </div>
+            <div id="search-results" class="border-t border-gray-100 mt-1 hidden"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Menu -->
+<div id="mobile-menu" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-dark/60 backdrop-blur-sm" onclick="toggleMobileMenu()"></div>
+    <div class="absolute left-0 top-0 bottom-0 w-80 max-w-[85vw] bg-white shadow-2xl animate-slide-left">
+        <div class="p-6">
+            <div class="flex items-center justify-between mb-8">
+                <span class="font-display text-2xl tracking-tight">ELEVON</span>
+                <button onclick="toggleMobileMenu()" class="p-2 text-dark/60 hover:text-primary">
+                    <iconify-icon icon="lucide:x" width="24"></iconify-icon>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-1">
+                <a href="#shop" onclick="navigate('shop');toggleMobileMenu()" class="py-3 px-4 text-lg font-medium text-dark/80 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">Shop All</a>
+                <a href="#shop" onclick="navigate('shop');toggleMobileMenu()" class="py-3 px-4 text-lg font-medium text-dark/80 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">Best Sellers</a>
+                <a href="#shop" onclick="navigate('shop');toggleMobileMenu()" class="py-3 px-4 text-lg font-medium text-dark/80 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">Build Your Stack</a>
+                <a href="#blog" onclick="navigate('blog');toggleMobileMenu()" class="py-3 px-4 text-lg font-medium text-dark/80 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">Learn</a>
+                <a href="#about" onclick="navigate('about');toggleMobileMenu()" class="py-3 px-4 text-lg font-medium text-dark/80 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">About</a>
+                <hr class="my-3 border-gray-100">
+                <a href="#account" onclick="navigate('account');toggleMobileMenu()" class="py-3 px-4 text-lg font-medium text-dark/80 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">My Account</a>
+                <a href="#faq" onclick="navigate('faq');toggleMobileMenu()" class="py-3 px-4 text-lg font-medium text-dark/80 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">FAQ</a>
+                <a href="#contact" onclick="navigate('contact');toggleMobileMenu()" class="py-3 px-4 text-lg font-medium text-dark/80 hover:text-primary hover:bg-primary/5 rounded-xl transition-all">Contact</a>
+            </nav>
+        </div>
+    </div>
+</div>
+
+<!-- Mini Cart -->
+<div id="mini-cart" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-dark/60 backdrop-blur-sm" onclick="toggleMiniCart()"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-96 max-w-[90vw] bg-white shadow-2xl flex flex-col animate-slide-right">
+        <div class="p-6 border-b border-gray-100 flex items-center justify-between">
+            <h3 class="font-display text-xl tracking-tight">YOUR FUEL CART</h3>
+            <button onclick="toggleMiniCart()" class="p-2 text-dark/60 hover:text-primary">
+                <iconify-icon icon="lucide:x" width="22"></iconify-icon>
+            </button>
+        </div>
+        <div id="mini-cart-items" class="flex-1 overflow-y-auto p-6"></div>
+        <div id="mini-cart-footer" class="p-6 border-t border-gray-100"></div>
+    </div>
+</div>
+
+<!-- Main Content -->
+<main id="app"></main>
+
+<!-- Footer -->
+<footer class="bg-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
+            <!-- Brand -->
+            <div class="lg:col-span-2">
+                <span class="font-display text-3xl tracking-tight">ELEV<span class="text-primary">O</span>N</span>
+                <p class="mt-3 text-white/60 text-sm leading-relaxed">Fuel your goals. Boldly.</p>
+                <div class="mt-6">
+                    <p class="text-sm font-semibold text-white/80 mb-3">Level up your gains.</p>
+                    <p class="text-xs text-white/50 mb-4">Weekly fuel tips + 10% off your first order.</p>
+                    <form onsubmit="event.preventDefault();subscribeNewsletter()" class="flex gap-2">
+                        <input type="email" id="footer-email" placeholder="Your email" class="flex-1 bg-white/10 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white placeholder-white/30 focus:border-primary focus:ring-0">
+                        <button type="submit" class="bg-primary hover:bg-primary-dark text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors btn-shine">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white/40 mb-5">Quick Links</h4>
+                <ul class="space-y-3">
+                    <li><a href="#shop" onclick="navigate('shop')" class="text-sm text-white/60 hover:text-accent transition-colors">Shop All</a></li>
+                    <li><a href="#shop" onclick="navigate('shop')" class="text-sm text-white/60 hover:text-accent transition-colors">Best Sellers</a></li>
+                    <li><a href="#shop" onclick="navigate('shop')" class="text-sm text-white/60 hover:text-accent transition-colors">Build Your Stack</a></li>
+                    <li><a href="#" class="text-sm text-white/60 hover:text-accent transition-colors">Track Your Order</a></li>
+                </ul>
+            </div>
+            <!-- Discover -->
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white/40 mb-5">Discover</h4>
+                <ul class="space-y-3">
+                    <li><a href="#about" onclick="navigate('about')" class="text-sm text-white/60 hover:text-accent transition-colors">About Us</a></li>
+                    <li><a href="#blog" onclick="navigate('blog')" class="text-sm text-white/60 hover:text-accent transition-colors">Journal</a></li>
+                    <li><a href="#" class="text-sm text-white/60 hover:text-accent transition-colors">Ingredients</a></li>
+                    <li><a href="#" class="text-sm text-white/60 hover:text-accent transition-colors">Reviews</a></li>
+                </ul>
+            </div>
+            <!-- Support -->
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-widest text-white/40 mb-5">Support</h4>
+                <ul class="space-y-3">
+                    <li><a href="#faq" onclick="navigate('faq')" class="text-sm text-white/60 hover:text-accent transition-colors">FAQ</a></li>
+                    <li><a href="#contact" onclick="navigate('contact')" class="text-sm text-white/60 hover:text-accent transition-colors">Contact Us</a></li>
+                    <li><a href="#" class="text-sm text-white/60 hover:text-accent transition-colors">Shipping & Returns</a></li>
+                    <li><a href="#" class="text-sm text-white/60 hover:text-accent transition-colors">Terms & Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+        <!-- Bottom Bar -->
+        <div class="mt-16 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-xs text-white/40">© 2026 Elevon. Made for the hungry ones.</p>
+            <div class="flex items-center gap-4">
+                <a href="#" class="text-white/40 hover:text-accent transition-colors"><iconify-icon icon="lucide:instagram" width="18"></iconify-icon></a>
+                <a href="#" class="text-white/40 hover:text-accent transition-colors"><iconify-icon icon="lucide:youtube" width="18"></iconify-icon></a>
+                <a href="#" class="text-white/40 hover:text-accent transition-colors"><iconify-icon icon="lucide:twitter" width="18"></iconify-icon></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ===== STATE =====
+let cart = JSON.parse(localStorage.getItem('elevon-cart') || '[]');
+let currentPage = 'home';
+
+const products = [
+    { id:1, name:'Chocolate Charge Mass Shake', flavor:'Chocolate Charge', calories:720, protein:26, carbs:118, fats:12, price:2499, badge:'Best Seller', rating:4.8, reviews:342, vegan:false, goal:'Weight Gain', image:'https://picsum.photos/seed/elevon-choco/600/600.jpg', color:'#5D3A1A', description:'Tired of forcing down bland food just to hit your surplus? Chocolate Charge delivers massive clean calories in a shake that actually tastes like dessert. Perfect for hardgainers, athletes in bulking season, and anyone who wants to build without the bloat.' },
+    { id:2, name:'Mango Muscle Mass Shake', flavor:'Mango Muscle', calories:650, protein:22, carbs:110, fats:10, price:2299, badge:'Best Seller', rating:4.7, reviews:218, vegan:true, goal:'Weight Gain', image:'https://picsum.photos/seed/elevon-mango/600/600.jpg', color:'#FFB300', description:'Tropical indulgence meets serious nutrition. Mango Muscle floods your body with clean calories and island flavor that makes every shake feel like vacation.' },
+    { id:3, name:'Berry Blast Mass Shake', flavor:'Berry Blast', calories:680, protein:24, carbs:115, fats:11, price:2399, badge:'New', rating:4.9, reviews:89, vegan:true, goal:'Performance', image:'https://picsum.photos/seed/elevon-berry/600/600.jpg', color:'#C62828', description:'Berry Blast packs a punch of antioxidants alongside massive calories. Fruity, refreshing, and built for athletes who train hard and recover harder.' },
+    { id:4, name:'Vanilla Victory Mass Shake', flavor:'Vanilla Victory', calories:700, protein:25, carbs:112, fats:13, price:2499, badge:'New', rating:4.6, reviews:156, vegan:false, goal:'Weight Gain', image:'https://picsum.photos/seed/elevon-vanilla/600/600.jpg', color:'#FFF8E1', description:'Classic vanilla, extraordinary results. Smooth, creamy, and packed with the calories you need to dominate your goals.' },
+    { id:5, name:'Coffee Crusher Mass Shake', flavor:'Coffee Crusher', calories:750, protein:28, carbs:120, fats:14, price:2699, badge:'Best Seller', rating:4.8, reviews:267, vegan:false, goal:'Performance', image:'https://picsum.photos/seed/elevon-coffee/600/600.jpg', color:'#3E2723', description:'Cold brew meets mass gaining. Coffee Crusher delivers caffeine-fueled calories for athletes who need energy and size in one devastating shake.' },
+    { id:6, name:'Peanut Power Mass Shake', flavor:'Peanut Power', calories:720, protein:30, carbs:105, fats:16, price:2599, badge:'', rating:4.7, reviews:134, vegan:true, goal:'Recovery', image:'https://picsum.photos/seed/elevon-peanut/600/600.jpg', color:'#8D6E63', description:'Rich, nutty, and loaded with the highest protein count in our lineup. Peanut Power is for those who take their gains seriously.' },
+    { id:7, name:'Strawberry Storm Mass Shake', flavor:'Strawberry Storm', calories:660, protein:23, carbs:108, fats:11, price:2399, badge:'', rating:4.5, reviews:98, vegan:false, goal:'Weight Gain', image:'https://picsum.photos/seed/elevon-strawb/600/600.jpg', color:'#E91E63', description:'Sweet strawberry intensity with the calorie density you crave. Storm through your bulking phase with flavor that never gets old.' },
+    { id:8, name:'Kookie Krush Mass Shake', flavor:'Kookie Krush', calories:740, protein:27, carbs:122, fats:15, price:2699, badge:'New', rating:4.9, reviews:62, vegan:false, goal:'Weight Gain', image:'https://picsum.photos/seed/elevon-cookie/600/600.jpg', color:'#A1887F', description:'Cookies and cream dreams. Kookie Krush turns your mass gaining journey into a dessert experience with zero guilt and all the gains.' },
+];
+
+const blogPosts = [
+    { id:1, title:'How to Gain Weight Without Losing Abs', excerpt:'The holy grail of fitness: building mass while staying lean. Here\'s the science-backed approach that actually works.', date:'Jan 15, 2026', category:'Nutrition', image:'https://picsum.photos/seed/blog-gain/800/500.jpg' },
+    { id:2, title:'Why Most Mass Gainers Fail You', excerpt:'Spoiler: it\'s the cheap fillers and sugar bombs. Learn what to look for and why Elevon is different.', date:'Jan 10, 2026', category:'Education', image:'https://picsum.photos/seed/blog-fail/800/500.jpg' },
+    { id:3, title:'Best Time to Drink High-Calorie Shakes', excerpt:'Timing matters more than you think. Optimize your shake schedule for maximum absorption and results.', date:'Jan 5, 2026', category:'Strategy', image:'https://picsum.photos/seed/blog-time/800/500.jpg' },
+    { id:4, title:'The Hardgainer\'s Complete Handbook', excerpt:'Everything you need to know if you\'ve been skinny your whole life and are ready to change that — for good.', date:'Dec 28, 2025', category:'Guides', image:'https://picsum.photos/seed/blog-hard/800/500.jpg' },
+    { id:5, title:'Clean Bulking vs Dirty Bulking: The Real Difference', excerpt:'One builds a physique. The other builds a belly. Here\'s how to choose the right path.', date:'Dec 20, 2025', category:'Nutrition', image:'https://picsum.photos/seed/blog-bulk/800/500.jpg' },
+    { id:6, title:'5 Ingredients That Actually Help You Gain Weight', excerpt:'Not all calories are created equal. These 5 science-backed ingredients are the real deal.', date:'Dec 15, 2025', category:'Ingredients', image:'https://picsum.photos/seed/blog-ingr/800/500.jpg' },
+];
+
+const faqs = [
+    { q:'Who is Elevon for?', a:'Diet-conscious people who need more calories without eating garbage. Hardgainers, athletes, busy professionals — anyone serious about controlled weight gain.' },
+    { q:'Are these healthy?', a:'Yes. We use real food ingredients and clean macros. No cheap fillers, no artificial sweeteners, no nonsense.' },
+    { q:'How many calories per serving?', a:'Our shakes range from 650 to 750 kcal per serving depending on the flavor. Each product page shows exact macros.' },
+    { q:'When should I drink Elevon?', a:'Post-workout is ideal, but you can also use it as a meal replacement or between meals to hit your calorie surplus.' },
+    { q:'Is Elevon vegan?', a:'Select flavors are 100% vegan (Mango Muscle, Berry Blast, Peanut Power). Check the product page for vegan badges.' },
+    { q:'How do I mix it?', a:'Mix 2 scoops with 400ml milk or water. Shake well. For extra calories, blend with banana and peanut butter.' },
+    { q:'Do you offer subscriptions?', a:'Yes! Subscribe and save 15% on every order. You can modify, pause, or cancel anytime from your dashboard.' },
+    { q:'What is the 30-day taste guarantee?', a:'If you don\'t love the taste, we\'ll refund you — no questions asked. We\'re that confident.' },
+    { q:'How long does shipping take?', a:'Metro cities: 2-3 days. Rest of India: 4-6 days. Free shipping on orders above ₹2499.' },
+    { q:'Can I return a product?', a:'Unopened products can be returned within 30 days. Opened products are covered by our taste guarantee.' },
+];
+
+const testimonials = [
+    { name:'Rohan Sharma', title:'Powerlifter', quote:'Gained 4.2kg in 5 weeks without feeling disgusting. Taste is actually fire.', rating:5 },
+    { name:'Priya Menon', title:'CrossFit Athlete', quote:'Finally a mass shake that doesn\'t taste like cardboard. Mango Muscle is insane.', rating:5 },
+    { name:'Arjun Patel', title:'Cricket Player', quote:'Clean ingredients, real results. My coach noticed the difference before I did.', rating:5 },
+    { name:'Kavya Reddy', title:'Fitness Coach', quote:'I recommend Elevon to all my hardgainer clients. Transparent labels, zero BS.', rating:5 },
+];
+
+// ===== ROUTER =====
+function navigate(page, data) {
+    const app = document.getElementById('app');
+    app.classList.add('fade-out');
+    setTimeout(() => {
+        currentPage = page;
+        window.scrollTo(0, 0);
+        renderPage(page, data);
+        app.classList.remove('fade-out');
+        initReveal();
+    }, 200);
+}
+
+function renderPage(page, data) {
+    const app = document.getElementById('app');
+    switch(page) {
+        case 'home': app.innerHTML = renderHome(); break;
+        case 'shop': app.innerHTML = renderShop(); break;
+        case 'product': app.innerHTML = renderProduct(data); break;
+        case 'about': app.innerHTML = renderAbout(); break;
+        case 'blog': app.innerHTML = renderBlog(); break;
+        case 'faq': app.innerHTML = renderFAQ(); break;
+        case 'cart': app.innerHTML = renderCart(); break;
+        case 'checkout': app.innerHTML = renderCheckout(); break;
+        case 'account': app.innerHTML = renderAccount(); break;
+        case 'contact': app.innerHTML = renderContact(); break;
+        default: app.innerHTML = renderHome();
+    }
+}
+
+// ===== CART =====
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    if (!product) return;
+    const existing = cart.find(item => item.id === productId);
+    if (existing) { existing.qty++; }
+    else { cart.push({ id: product.id, name: product.name, flavor: product.flavor, price: product.price, qty: 1, image: product.image }); }
+    saveCart();
+    showToast(`${product.flavor} added to cart!`, 'success');
+    renderMiniCart();
+}
+
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCart();
+    renderMiniCart();
+    if (currentPage === 'cart') renderPage('cart');
+}
+
+function updateQty(productId, delta) {
+    const item = cart.find(i => i.id === productId);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) { removeFromCart(productId); return; }
+    saveCart();
+    renderMiniCart();
+    if (currentPage === 'cart') renderPage('cart');
+}
+
+function saveCart() {
+    localStorage.setItem('elevon-cart', JSON.stringify(cart));
+    updateCartBadge();
+}
+
+function getCartTotal() { return cart.reduce((sum, item) => sum + item.price * item.qty, 0); }
+function getCartCount() { return cart.reduce((sum, item) => sum + item.qty, 0); }
+
+function updateCartBadge() {
+    const badge = document.getElementById('cart-badge');
+    const count = getCartCount();
+    badge.textContent = count;
+    badge.style.transform = count > 0 ? 'scale(1)' : 'scale(0)';
+}
+
+// ===== TOAST =====
+function showToast(message, type='info') {
+    const container = document.getElementById('toast-container');
+    const toast = document.createElement('div');
+    const colors = { success: 'bg-green-600', error: 'bg-red-600', info: 'bg-dark' };
+    toast.className = `toast ${colors[type] || colors.info} text-white px-5 py-3 rounded-xl shadow-2xl text-sm font-medium flex items-center gap-2`;
+    const icons = { success: 'lucide:check-circle', error: 'lucide:alert-circle', info: 'lucide:info' };
+    toast.innerHTML = `<iconify-icon icon="${icons[type]||icons.info}" width="18"></iconify-icon> ${message}`;
+    container.appendChild(toast);
+    setTimeout(() => { toast.classList.add('toast-exit'); setTimeout(() => toast.remove(), 300); }, 2500);
+}
+
+// ===== MINI CART =====
+function toggleMiniCart() {
+    const mc = document.getElementById('mini-cart');
+    mc.classList.toggle('hidden');
+    if (!mc.classList.contains('hidden')) renderMiniCart();
+}
+
+function renderMiniCart() {
+    const itemsEl = document.getElementById('mini-cart-items');
+    const footerEl = document.getElementById('mini-cart-footer');
+    if (cart.length === 0) {
+        itemsEl.innerHTML = `<div class="flex flex-col items-center justify-center h-full text-center"><iconify-icon icon="lucide:shopping-bag" width="48" class="text-gray-200 mb-4"></iconify-icon><p class="text-muted text-sm">Your cart is empty</p><button onclick="navigate('shop');toggleMiniCart()" class="mt-4 text-primary text-sm font-semibold hover:underline">Browse Products →</button></div>`;
+        footerEl.innerHTML = '';
+        return;
+    }
+    itemsEl.innerHTML = cart.map(item => `
+        <div class="flex gap-4 py-4 border-b border-gray-100 last:border-0">
+            <img src="${item.image}" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover bg-gray-100">
+            <div class="flex-1 min-w-0">
+                <p class="font-semibold text-sm truncate">${item.flavor}</p>
+                <p class="text-xs text-muted mt-0.5">₹${item.price.toLocaleString()}</p>
+                <div class="flex items-center gap-2 mt-2">
+                    <button onclick="updateQty(${item.id},-1)" class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-xs font-bold transition-colors">−</button>
+                    <span class="text-sm font-semibold w-6 text-center">${item.qty}</span>
+                    <button onclick="updateQty(${item.id},1)" class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-xs font-bold transition-colors">+</button>
+                </div>
+            </div>
+            <div class="flex flex-col items-end justify-between">
+                <button onclick="removeFromCart(${item.id})" class="text-muted hover:text-primary transition-colors"><iconify-icon icon="lucide:trash-2" width="16"></iconify-icon></button>
+                <p class="font-bold text-sm">₹${(item.price*item.qty).toLocaleString()}</p>
+            </div>
+        </div>
+    `).join('');
+    const total = getCartTotal();
+    const freeShippingDiff = 2499 - total;
+    footerEl.innerHTML = `
+        ${freeShippingDiff > 0 ? `<div class="mb-4"><div class="flex justify-between text-xs mb-1"><span class="text-muted">₹${freeShippingDiff.toLocaleString()} away from free shipping</span><span class="font-semibold">₹2,499</span></div><div class="h-1.5 bg-gray-100 rounded-full overflow-hidden"><div class="progress-fill h-full bg-primary rounded-full" style="width:${Math.min(100, (total/2499)*100)}%"></div></div></div>` : `<div class="mb-4 text-center"><p class="text-green-600 text-xs font-semibold flex items-center justify-center gap-1"><iconify-icon icon="lucide:truck" width="14"></iconify-icon> You've earned free shipping!</p></div>`}
+        <div class="flex justify-between mb-4"><span class="font-semibold">Total</span><span class="font-bold text-lg">₹${total.toLocaleString()}</span></div>
+        <button onclick="navigate('cart');toggleMiniCart()" class="w-full bg-dark hover:bg-dark-mid text-white py-3 rounded-xl font-semibold text-sm transition-colors mb-2">View Cart</button>
+        <button onclick="navigate('checkout');toggleMiniCart()" class="w-full bg-primary hover:bg-primary-dark text-white py-3 rounded-xl font-semibold text-sm transition-colors btn-shine">Checkout</button>
+    `;
+}
+
+// ===== SEARCH =====
+function toggleSearch() {
+    const overlay = document.getElementById('search-overlay');
+    overlay.classList.toggle('hidden');
+    if (!overlay.classList.contains('hidden')) {
+        setTimeout(() => document.getElementById('search-input').focus(), 100);
+    }
+}
+
+function handleSearch(query) {
+    const results = document.getElementById('search-results');
+    if (!query.trim()) { results.classList.add('hidden'); return; }
+    const matches = products.filter(p => p.name.toLowerCase().includes(query.toLowerCase()) || p.flavor.toLowerCase().includes(query.toLowerCase()));
+    results.classList.remove('hidden');
+    if (matches.length === 0) {
+        results.innerHTML = `<div class="p-6 text-center text-muted text-sm">No products found. Try another search.</div>`;
+    } else {
+        results.innerHTML = matches.map(p => `
+            <button onclick="navigate('product',${p.id});toggleSearch()" class="w-full flex items-center gap-4 p-4 hover:bg-gray-50 transition-colors text-left">
+                <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-lg object-cover bg-gray-100">
+                <div><p class="font-semibold text-sm">${p.flavor}</p><p class="text-xs text-muted">${p.calories} kcal • ₹${p.price.toLocaleString()}</p></div>
+            </button>
+        `).join('');
+    }
+}
+
+// ===== MOBILE MENU =====
+function toggleMobileMenu() {
+    document.getElementById('mobile-menu').classList.toggle('hidden');
+}
+
+// ===== NEWSLETTER =====
+function subscribeNewsletter() {
+    const email = document.getElementById('footer-email').value;
+    if (!email || !email.includes('@')) { showToast('Please enter a valid email.', 'error'); return; }
+    showToast('Welcome aboard! Check your inbox for 10% off 🎉', 'success');
+    document.getElementById('footer-email').value = '';
+}
+
+// ===== PRODUCT CARD COMPONENT =====
+function productCard(p) {
+    return `
+    <div class="product-card bg-white rounded-2xl overflow-hidden border border-gray-100 group cursor-pointer" onclick="navigate('product',${p.id})">
+        <div class="relative overflow-hidden bg-gray-50 aspect-square">
+            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+            ${p.badge ? `<span class="absolute top-3 left-3 ${p.badge==='Best Seller'?'bg-primary':'bg-accent text-dark'} text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">${p.badge}</span>` : ''}
+            <button onclick="event.stopPropagation();addToCart(${p.id})" class="absolute bottom-3 right-3 bg-dark hover:bg-primary text-white w-10 h-10 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 btn-shine">
+                <iconify-icon icon="lucide:plus" width="18"></iconify-icon>
+            </button>
+        </div>
+        <div class="p-5">
+            <div class="flex items-center gap-1 mb-2">
+                ${Array(5).fill(0).map((_,i) => `<iconify-icon icon="lucide:star" width="12" class="${i < Math.floor(p.rating) ? 'text-yellow-400' : 'text-gray-200'}" style="${i < Math.floor(p.rating) ? 'fill:currentColor' : ''}"></iconify-icon>`).join('')}
+                <span class="text-[11px] text-muted ml-1">(${p.reviews})</span>
+            </div>
+            <h3 class="font-semibold text-sm">${p.flavor}</h3>
+            <p class="text-xs text-muted mt-1">${p.calories} kcal · ${p.protein}g Protein · ${p.carbs}g Carbs</p>
+            <div class="flex items-center justify-between mt-3">
+                <span class="font-bold text-lg">₹${p.price.toLocaleString()}</span>
+                <button onclick="event.stopPropagation();addToCart(${p.id})" class="text-xs font-semibold text-primary hover:text-primary-dark transition-colors flex items-center gap-1">
+                    Add <iconify-icon icon="lucide:arrow-right" width="12"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </div>`;
+}
+
+// ===== STAR RATING =====
+function starRating(rating) {
+    return Array(5).fill(0).map((_,i) => `<iconify-icon icon="lucide:star" width="16" class="${i < Math.floor(rating) ? 'text-yellow-400' : 'text-gray-200'}" style="${i < Math.floor(rating) ? 'fill:currentColor' : ''}"></iconify-icon>`).join('');
+}
+
+// ===== PAGES =====
+
+function renderHome() {
+    return `
+    <!-- Hero -->
+    <section class="relative min-h-[90vh] flex items-center bg-dark overflow-hidden">
+        <img src="https://picsum.photos/seed/elevon-hero-main/1600/900.jpg" alt="Hero" class="absolute inset-0 w-full h-full object-cover opacity-50">
+        <div class="hero-overlay absolute inset-0"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32">
+            <div class="max-w-3xl">
+                <div class="animate-fade-in-up opacity-0" style="animation-fill-mode:forwards">
+                    <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm text-white/80 text-xs font-semibold uppercase tracking-widest px-4 py-2 rounded-full mb-6">
+                        <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span> New Flavors Available
+                    </span>
+                </div>
+                <h1 class="font-display text-5xl sm:text-7xl lg:text-8xl text-white leading-[0.9] tracking-tight uppercase animate-fade-in-up opacity-0 delay-100" style="animation-fill-mode:forwards">
+                    High Calories.<br><span class="gradient-text">Zero Compromise.</span>
+                </h1>
+                <p class="mt-6 text-white/60 text-base sm:text-lg font-light leading-relaxed max-w-xl animate-fade-in-up opacity-0 delay-200" style="animation-fill-mode:forwards">
+                    Clean, delicious, calorie-dense drinks built for diet-conscious people who refuse to eat junk to hit their goals.
+                </p>
+                <div class="flex flex-wrap gap-4 mt-8 animate-fade-in-up opacity-0 delay-300" style="animation-fill-mode:forwards">
+                    <button onclick="navigate('shop')" class="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all duration-300 btn-shine animate-pulse-glow">
+                        Shop Now
+                    </button>
+                    <button onclick="navigate('about')" class="bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all duration-300 backdrop-blur-sm border border-white/10">
+                        Learn How It Works
+                    </button>
+                </div>
+                <p class="mt-6 text-white/30 text-xs animate-fade-in-up opacity-0 delay-400" style="animation-fill-mode:forwards">
+                    As seen in Men's Health · Trusted by 12,400+ fitness warriors
+                </p>
+            </div>
+        </div>
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-float">
+            <iconify-icon icon="lucide:chevron-down" width="24" class="text-white/30"></iconify-icon>
+        </div>
+    </section>
+
+    <!-- Trust Bar -->
+    <section class="bg-white border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                <div class="flex items-center justify-center gap-2"><iconify-icon icon="lucide:check-circle" width="18" class="text-green-500"></iconify-icon><span class="text-xs sm:text-sm font-medium">100% Clean Ingredients</span></div>
+                <div class="flex items-center justify-center gap-2"><iconify-icon icon="lucide:check-circle" width="18" class="text-green-500"></iconify-icon><span class="text-xs sm:text-sm font-medium">No Added Sugar</span></div>
+                <div class="flex items-center justify-center gap-2"><iconify-icon icon="lucide:check-circle" width="18" class="text-green-500"></iconify-icon><span class="text-xs sm:text-sm font-medium">Lab Tested</span></div>
+                <div class="flex items-center justify-center gap-2"><iconify-icon icon="lucide:check-circle" width="18" class="text-green-500"></iconify-icon><span class="text-xs sm:text-sm font-medium">Made for India</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="py-16 sm:py-24 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-display text-4xl sm:text-5xl tracking-tight uppercase">Fuel That Actually Works</h2>
+                <p class="mt-3 text-muted max-w-lg mx-auto">Our top performers for busy bodies who need results, not excuses.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${products.filter(p => p.badge === 'Best Seller' || p.badge === 'New').slice(0,4).map(p => `<div class="reveal">${productCard(p)}</div>`).join('')}
+            </div>
+            <div class="text-center mt-10 reveal">
+                <button onclick="navigate('shop')" class="text-primary font-semibold text-sm hover:text-primary-dark transition-colors inline-flex items-center gap-2">
+                    View All Products <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Elevon -->
+    <section class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <h2 class="font-display text-4xl sm:text-5xl tracking-tight uppercase">Built Different.</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-light rounded-2xl p-8 text-center hover:shadow-lg transition-shadow duration-300 reveal">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <iconify-icon icon="lucide:flame" width="28" class="text-primary"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-xl uppercase tracking-tight mb-3">Mass Without the Mess</h3>
+                    <p class="text-muted text-sm leading-relaxed">500–750 clean calories. Real food sources. No belly bloat.</p>
+                </div>
+                <div class="bg-light rounded-2xl p-8 text-center hover:shadow-lg transition-shadow duration-300 reveal">
+                    <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <iconify-icon icon="lucide:zap" width="28" class="text-accent"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-xl uppercase tracking-tight mb-3">Energy That Lasts</h3>
+                    <p class="text-muted text-sm leading-relaxed">Slow-release carbs + premium proteins = steady power, no crash.</p>
+                </div>
+                <div class="bg-light rounded-2xl p-8 text-center hover:shadow-lg transition-shadow duration-300 reveal">
+                    <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-5">
+                        <iconify-icon icon="lucide:target" width="28" class="text-primary"></iconify-icon>
+                    </div>
+                    <h3 class="font-display text-xl uppercase tracking-tight mb-3">Made for Diet Minds</h3>
+                    <p class="text-muted text-sm leading-relaxed">Transparent macros. Zero guilt. Perfect for bulking smart or hardgainers.</p>
+                </div>
+            </div>
+            <div class="text-center mt-10 reveal">
+                <button onclick="navigate('about')" class="text-primary font-semibold text-sm hover:text-primary-dark transition-colors inline-flex items-center gap-2">
+                    Explore the Difference <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 sm:py-24 bg-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-14 reveal">
+                <h2 class="font-display text-4xl sm:text-5xl tracking-tight uppercase">Real People. Real Gains.</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${testimonials.map((t,i) => `
+                <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300 reveal">
+                    <div class="flex gap-0.5 mb-4">${starRating(t.rating)}</div>
+                    <p class="text-white/80 text-sm leading-relaxed mb-5">"${t.quote}"</p>
+                    <div>
+                        <p class="font-semibold text-sm">— ${t.name}</p>
+                        <p class="text-white/40 text-xs mt-0.5">${t.title}</p>
+                    </div>
+                </div>`).join('')}
+            </div>
+            <div class="text-center mt-10 reveal">
+                <button class="text-accent font-semibold text-sm hover:text-white transition-colors inline-flex items-center gap-2">
+                    Read All Stories <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="relative py-20 sm:py-32 overflow-hidden">
+        <img src="https://picsum.photos/seed/elevon-cta-final/1600/700.jpg" alt="Products" class="absolute inset-0 w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-dark/90 to-dark/70"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-display text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight uppercase reveal">Ready to Elevate?</h2>
+            <p class="mt-4 text-white/60 max-w-md mx-auto reveal">Join thousands crushing their goals with every shake.</p>
+            <div class="mt-8 reveal">
+                <button onclick="navigate('shop')" class="bg-primary hover:bg-primary-dark text-white px-10 py-4 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all duration-300 btn-shine">
+                    Shop the Full Range
+                </button>
+            </div>
+        </div>
+    </section>`;
+}
+
+function renderShop() {
+    return `
+    <section class="py-12 sm:py-16 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h1 class="font-display text-4xl sm:text-5xl tracking-tight uppercase">All Fuel. All Fire.</h1>
+                <p class="mt-3 text-muted max-w-lg mx-auto">Every shake engineered for maximum calories with minimum compromise.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap items-center gap-3 mb-8 p-4 bg-white rounded-2xl border border-gray-100">
+                <span class="text-xs font-bold uppercase tracking-widest text-muted mr-2">Filter:</span>
+                <button onclick="filterShop('all')" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold bg-dark text-white transition-all" data-filter="all">All</button>
+                <button onclick="filterShop('Weight Gain')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 text-dark hover:bg-dark hover:text-white transition-all" data-filter="Weight Gain">Weight Gain</button>
+                <button onclick="filterShop('Performance')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 text-dark hover:bg-dark hover:text-white transition-all" data-filter="Performance">Performance</button>
+                <button onclick="filterShop('Recovery')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 text-dark hover:bg-dark hover:text-white transition-all" data-filter="Recovery">Recovery</button>
+                <div class="hidden sm:block w-px h-6 bg-gray-200 mx-1"></div>
+                <button onclick="filterShop('650+')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 text-dark hover:bg-dark hover:text-white transition-all" data-filter="650+">650+ kcal</button>
+                <button onclick="filterShop('750+')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 text-dark hover:bg-dark hover:text-white transition-all" data-filter="750+">750+ kcal</button>
+                <button onclick="filterShop('Vegan')" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold bg-gray-100 text-dark hover:bg-dark hover:text-white transition-all" data-filter="Vegan">Vegan</button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                ${products.map(p => productCard(p)).join('')}
+            </div>
+
+            <!-- Empty State -->
+            <div id="shop-empty" class="hidden text-center py-20">
+                <iconify-icon icon="lucide:search-x" width="48" class="text-gray-300 mb-4"></iconify-icon>
+                <p class="text-muted">No fuel matches your filter yet. Try broadening your search, champion.</p>
+                <button onclick="filterShop('all')" class="mt-4 text-primary font-semibold text-sm hover:underline">Show All Products</button>
+            </div>
+        </div>
+    </section>`;
+}
+
+function filterShop(filter) {
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('bg-dark','text-white');
+        btn.classList.add('bg-gray-100','text-dark');
+    });
+    const activeBtn = document.querySelector(`.filter-btn[data-filter="${filter}"]`);
+    if (activeBtn) { activeBtn.classList.remove('bg-gray-100','text-dark'); activeBtn.classList.add('bg-dark','text-white'); }
+
+    let filtered = products;
+    if (filter === '650+') filtered = products.filter(p => p.calories >= 650);
+    else if (filter === '750+') filtered = products.filter(p => p.calories >= 750);
+    else if (filter === 'Vegan') filtered = products.filter(p => p.vegan);
+    else if (filter !== 'all') filtered = products.filter(p => p.goal === filter);
+
+    const grid = document.getElementById('shop-grid');
+    const empty = document.getElementById('shop-empty');
+    if (filtered.length === 0) { grid.classList.add('hidden'); empty.classList.remove('hidden'); }
+    else { grid.classList.remove('hidden'); empty.classList.add('hidden'); grid.innerHTML = filtered.map(p => productCard(p)).join(''); }
+}
+
+function filterByBadge(badge) {
+    // Navigate to shop and filter by best seller
+    setTimeout(() => {
+        const filtered = products.filter(p => p.badge === badge);
+        const grid = document.getElementById('shop-grid');
+        if (grid) grid.innerHTML = filtered.map(p => productCard(p)).join('');
+    }, 300);
+}
+
+function renderProduct(id) {
+    const p = products.find(pr => pr.id === id) || products[0];
+    return `
+    <section class="py-8 sm:py-12 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Breadcrumb -->
+            <nav class="flex items-center gap-2 text-xs text-muted mb-8">
+                <a href="#home" onclick="navigate('home')" class="hover:text-primary transition-colors">Home</a>
+                <iconify-icon icon="lucide:chevron-right" width="12"></iconify-icon>
+                <a href="#shop" onclick="navigate('shop')" class="hover:text-primary transition-colors">Shop</a>
+                <iconify-icon icon="lucide:chevron-right" width="12"></iconify-icon>
+                <span class="text-dark font-medium">${p.flavor}</span>
+            </nav>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+                <!-- Image -->
+                <div class="bg-white rounded-3xl overflow-hidden border border-gray-100 aspect-square flex items-center justify-center animate-fade-in">
+                    <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                </div>
+
+                <!-- Details -->
+                <div class="animate-fade-in-up" style="animation-fill-mode:forwards">
+                    ${p.badge ? `<span class="inline-block ${p.badge==='Best Seller'?'bg-primary':'bg-accent text-dark'} text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-4">${p.badge}</span>` : ''}
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl tracking-tight uppercase">${p.flavor}</h1>
+                    <p class="font-display text-xl sm:text-2xl text-primary mt-2 uppercase">${p.calories} Calories of Pure Dominance</p>
+                    <p class="text-muted mt-3 text-sm leading-relaxed max-w-lg">The ultimate high-calorie shake for serious gains without the junk.</p>
+
+                    <!-- Stats -->
+                    <div class="flex flex-wrap gap-3 mt-6">
+                        <span class="bg-white border border-gray-200 rounded-xl px-4 py-2 text-center"><span class="block font-bold text-lg">${p.calories}</span><span class="text-[10px] text-muted uppercase tracking-wider">kcal</span></span>
+                        <span class="bg-white border border-gray-200 rounded-xl px-4 py-2 text-center"><span class="block font-bold text-lg">${p.protein}g</span><span class="text-[10px] text-muted uppercase tracking-wider">Protein</span></span>
+                        <span class="bg-white border border-gray-200 rounded-xl px-4 py-2 text-center"><span class="block font-bold text-lg">${p.carbs}g</span><span class="text-[10px] text-muted uppercase tracking-wider">Carbs</span></span>
+                        <span class="bg-white border border-gray-200 rounded-xl px-4 py-2 text-center"><span class="block font-bold text-lg">${p.fats}g</span><span class="text-[10px] text-muted uppercase tracking-wider">Fats</span></span>
+                        ${p.vegan ? `<span class="bg-green-50 border border-green-200 rounded-xl px-4 py-2 text-center"><span class="block font-bold text-lg text-green-600">🌿</span><span class="text-[10px] text-green-600 uppercase tracking-wider">Vegan</span></span>` : ''}
+                    </div>
+
+                    <!-- Flavor Selector -->
+                    <div class="mt-6">
+                        <p class="text-xs font-bold uppercase tracking-widest text-muted mb-3">Flavor</p>
+                        <div class="flex gap-2">
+                            ${products.map(pr => `<button onclick="navigate('product',${pr.id})" class="flavor-swatch w-8 h-8 rounded-full border-2 border-gray-200 ${pr.id===p.id?'active':''}" style="background:${pr.color}" title="${pr.flavor}"></button>`).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Price & Add to Cart -->
+                    <div class="mt-8 flex items-center gap-4">
+                        <span class="font-display text-3xl">₹${p.price.toLocaleString()}</span>
+                        <div class="flex gap-0.5">${starRating(p.rating)}<span class="text-xs text-muted ml-1">(${p.reviews})</span></div>
+                    </div>
+                    <div class="flex flex-wrap gap-3 mt-5">
+                        <button onclick="addToCart(${p.id})" class="flex-1 min-w-[200px] bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all duration-300 btn-shine flex items-center justify-center gap-2">
+                            <iconify-icon icon="lucide:shopping-bag" width="18"></iconify-icon> Add to Cart
+                        </button>
+                        <button class="bg-dark hover:bg-dark-mid text-white py-4 px-8 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all duration-300">
+                            Buy Now
+                        </button>
+                    </div>
+
+                    <!-- Trust -->
+                    <div class="flex flex-wrap gap-4 mt-6 text-xs text-muted">
+                        <span class="flex items-center gap-1"><iconify-icon icon="lucide:truck" width="14" class="text-primary"></iconify-icon> Free Shipping</span>
+                        <span class="flex items-center gap-1"><iconify-icon icon="lucide:shield-check" width="14" class="text-primary"></iconify-icon> 30-Day Guarantee</span>
+                        <span class="flex items-center gap-1"><iconify-icon icon="lucide:flask-conical" width="14" class="text-primary"></iconify-icon> Lab Tested</span>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mt-8 pt-8 border-t border-gray-200">
+                        <p class="text-sm text-dark/80 leading-relaxed">${p.description}</p>
+                        <ul class="mt-4 space-y-2">
+                            <li class="flex items-start gap-2 text-sm"><iconify-icon icon="lucide:check" width="16" class="text-primary mt-0.5 shrink-0"></iconify-icon> Premium whey + plant protein blend</li>
+                            <li class="flex items-start gap-2 text-sm"><iconify-icon icon="lucide:check" width="16" class="text-primary mt-0.5 shrink-0"></iconify-icon> Oat-derived clean carbs</li>
+                            <li class="flex items-start gap-2 text-sm"><iconify-icon icon="lucide:check" width="16" class="text-primary mt-0.5 shrink-0"></iconify-icon> MCTs for sustained energy</li>
+                            <li class="flex items-start gap-2 text-sm"><iconify-icon icon="lucide:check" width="16" class="text-primary mt-0.5 shrink-0"></iconify-icon> No artificial sweeteners</li>
+                        </ul>
+                        <p class="mt-4 text-xs text-muted"><strong>Usage:</strong> Mix 2 scoops with 400ml milk or water. Best post-workout or as a meal replacement.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="mt-16">
+                <div class="flex border-b border-gray-200">
+                    <button onclick="switchTab('nutrition')" class="tab-btn tab-active px-6 py-3 text-sm font-semibold transition-colors" data-tab="nutrition">Nutrition Facts</button>
+                    <button onclick="switchTab('howto')" class="tab-btn px-6 py-3 text-sm font-semibold text-muted hover:text-dark transition-colors" data-tab="howto">How to Use</button>
+                    <button onclick="switchTab('reviews')" class="tab-btn px-6 py-3 text-sm font-semibold text-muted hover:text-dark transition-colors" data-tab="reviews">Reviews</button>
+                </div>
+                <div id="tab-nutrition" class="tab-content py-8">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-2xl">
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 text-center"><span class="block font-bold text-2xl">${p.calories}</span><span class="text-xs text-muted">Calories</span></div>
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 text-center"><span class="block font-bold text-2xl">${p.protein}g</span><span class="text-xs text-muted">Protein</span></div>
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 text-center"><span class="block font-bold text-2xl">${p.carbs}g</span><span class="text-xs text-muted">Carbs</span></div>
+                        <div class="bg-white rounded-xl p-4 border border-gray-100 text-center"><span class="block font-bold text-2xl">${p.fats}g</span><span class="text-xs text-muted">Fats</span></div>
+                    </div>
+                </div>
+                <div id="tab-howto" class="tab-content py-8 hidden">
+                    <div class="max-w-xl space-y-4">
+                        <div class="flex items-start gap-4"><span class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center text-primary font-bold text-sm shrink-0">1</span><div><p class="font-semibold text-sm">Scoop It</p><p class="text-xs text-muted mt-1">Add 2 full scoops (approx. 100g) to your shaker.</p></div></div>
+                        <div class="flex items-start gap-4"><span class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center text-primary font-bold text-sm shrink-0">2</span><div><p class="font-semibold text-sm">Add Liquid</p><p class="text-xs text-muted mt-1">Pour 400ml cold milk or water. Milk = more calories.</p></div></div>
+                        <div class="flex items-start gap-4"><span class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center text-primary font-bold text-sm shrink-0">3</span><div><p class="font-semibold text-sm">Shake Hard</p><p class="text-xs text-muted mt-1">Shake for 20-30 seconds until smooth. No clumps, promise.</p></div></div>
+                        <div class="flex items-start gap-4"><span class="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center text-primary font-bold text-sm shrink-0">4</span><div><p class="font-semibold text-sm">Dominate</p><p class="text-xs text-muted mt-1">Drink post-workout or between meals. Feel the power.</p></div></div>
+                    </div>
+                </div>
+                <div id="tab-reviews" class="tab-content py-8 hidden">
+                    <div class="space-y-4 max-w-2xl">
+                        ${testimonials.map(t => `
+                        <div class="bg-white rounded-xl p-5 border border-gray-100">
+                            <div class="flex gap-0.5 mb-2">${starRating(t.rating)}</div>
+                            <p class="text-sm text-dark/80">"${t.quote}"</p>
+                            <p class="text-xs text-muted mt-2 font-semibold">— ${t.name}, ${t.title}</p>
+                        </div>`).join('')}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Related Products -->
+            <div class="mt-8">
+                <h3 class="font-display text-2xl tracking-tight uppercase mb-6">More Fuel</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    ${products.filter(pr => pr.id !== p.id).slice(0,4).map(pr => productCard(pr)).join('')}
+                </div>
+            </div>
+        </div>
+    </section>`;
+}
+
+function switchTab(tab) {
+    document.querySelectorAll('.tab-btn').forEach(btn => { btn.classList.remove('tab-active'); btn.classList.add('text-muted'); });
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+    document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.add('tab-active');
+    document.querySelector(`.tab-btn[data-tab="${tab}"]`).classList.remove('text-muted');
+    document.getElementById(`tab-${tab}`).classList.remove('hidden');
+}
+
+function renderAbout() {
+    return `
+    <section class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="animate-fade-in-up" style="animation-fill-mode:forwards">
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl tracking-tight uppercase leading-[0.95]">We Don't Do<br><span class="gradient-text">Average.</span></h1>
+                    <p class="mt-6 text-muted leading-relaxed">Elevon was born when we got tired of choosing between high calories and actual health.</p>
+                    <p class="mt-4 text-dark/80 leading-relaxed">We create bold, high-performance drinks for people who care about their diet but refuse to stay small. Every formula is developed in India for Indian bodies and Indian lifestyles — hotter climate, intense training, real results.</p>
+                    <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3"><iconify-icon icon="lucide:eye" width="22" class="text-primary"></iconify-icon></div>
+                            <h4 class="font-semibold text-sm">Transparent Labels</h4>
+                            <p class="text-xs text-muted mt-1">What you see is what you get.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3"><iconify-icon icon="lucide:heart" width="22" class="text-primary"></iconify-icon></div>
+                            <h4 class="font-semibold text-sm">Honest Calories</h4>
+                            <p class="text-xs text-muted mt-1">No inflated numbers.</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mx-auto mb-3"><iconify-icon icon="lucide:trophy" width="22" class="text-primary"></iconify-icon></div>
+                            <h4 class="font-semibold text-sm">Insanely Good Taste</h4>
+                            <p class="text-xs text-muted mt-1">Gains you actually enjoy.</p>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <button onclick="navigate('shop')" class="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all duration-300 btn-shine inline-flex items-center gap-2">
+                            Start Your Transformation <iconify-icon icon="lucide:arrow-right" width="16"></iconify-icon>
+                        </button>
+                    </div>
+                </div>
+                <div class="animate-fade-in">
+                    <img src="https://picsum.photos/seed/elevon-about/700/800.jpg" alt="About Elevon" class="w-full h-[500px] lg:h-[600px] object-cover rounded-3xl shadow-2xl">
+                </div>
+            </div>
+        </div>
+    </section>`;
+}
+
+function renderBlog() {
+    return `
+    <section class="py-12 sm:py-20 bg-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl sm:text-5xl tracking-tight uppercase">The Fuel Files</h1>
+                <p class="mt-3 text-muted">Knowledge is power. Fuel your mind too.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                ${blogPosts.map(post => `
+                <article class="bg-white rounded-2xl overflow-hidden border border-gray-100 group hover:shadow-lg transition-shadow duration-300 cursor-pointer">
+                    <div class="overflow-hidden aspect-[16/10]">
+                        <img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-3 mb-3">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">${post.category}</span>
+                            <span class="text-[11px] text-muted">${post.date}</span>
+                        </div>
+                        <h3 class="font-semibold text-lg leading-snug group-hover:text-primary transition-colors">${post.title}</h3>
+                        <p class="mt-2 text-sm text-muted leading-relaxed">${post.excerpt}</p>
+                        <button class="mt-4 text-primary font-semibold text-sm inline-flex items-center gap-1 hover:text-primary-dark transition-colors">
+                            Read Now <iconify-icon icon="lucide:arrow-right" width="14"></iconify-icon>
+                        </button>
+                    </div>
+                </article>`).join('')}
+            </div>
+        </div>
+    </section>`;
+}
+
+function renderFAQ() {
+    return `
+    <section class="py-12 sm:py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h1 class="font-display text-4xl sm:text-5xl tracking-tight uppercase">Questions? Fire Away.</h1>
+            </div>
+            <div class="space-y-3">
+                ${faqs.map((faq, i) => `
+                <div class="bg-white border border-gray-100 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFAQ(${i})" class="w-full flex items-center justify-between p-5 text-left hover:bg-gray-50 transition-colors">
+                        <span class="font-semibold text-sm pr-4">${faq.q}</span>
+                        <iconify-icon icon="lucide:plus" width="18" class="text-muted shrink-0 faq-icon-${i} transition-transform duration-300"></iconify-icon>
+                    </button>
+                    <div class="faq-answer faq-${i}" style="max-height:0;overflow:hidden;transition:max-height 0.3s ease,padding 0.3s ease">
+                        <p class="px-5 pb-5 text-sm text-muted leading-relaxed">${faq.a}</p>
+                    </div>
+                </div>`).join('')}
+            </div>
+            <div class="text-center mt-12 bg-light rounded-2xl p-8">
+                <p class="font-semibold mb-2">Still have questions?</p>
+                <p class="text-sm text-muted mb-4">We're real humans and we reply fast.</p>
+                <button onclick="navigate('contact')" class="bg-primary hover:bg-primary-dark text-white px-6 py-3 rounded-xl font-semibold text-sm transition-colors btn-shine">Contact Us</button>
+            </div>
+        </div>
+    </section>`;
+}
+
+function toggleFAQ(index) {
+    const answer = document.querySelector(`.faq-${index}`);
+    const icon = document.querySelector(`.faq-icon-${index}`);
+    const isOpen = answer.style.maxHeight !== '0px' && answer.style.maxHeight !== '';
+    // Close all
+    document.querySelectorAll('.faq-answer').forEach(a => a.style.maxHeight = '0px');
+    document.querySelectorAll('[class*="faq-icon-"]').forEach(i => i.style.transform = 'rotate(0deg)');
+    if (!isOpen) {
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.style.transform = 'rotate(45deg)';
+    }
+}
+
+function renderCart() {
+    const total = getCartTotal();
+    const freeShippingDiff = 2499 - total;
+    if (cart.length === 0) {
+        return `
+        <section class="py-16 sm:py-24">
+            <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <iconify-icon icon="lucide:shopping-bag" width="64" class="text-gray-200 mb-6"></iconify-icon>
+                <h1 class="font-display text-3xl sm:text-4xl tracking-tight uppercase">Your Fuel Cart</h1>
+                <p class="mt-4 text-muted">Your cart is lighter than your beginner lifts. Let's fix that.</p>
+                <button onclick="navigate('shop')" class="mt-8 bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all btn-shine">Browse Products</button>
+            </div>
+        </section>`;
+    }
+    return `
+    <section class="py-8 sm:py-12 bg-light min-h-screen">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="font-display text-3xl sm:text-4xl tracking-tight uppercase mb-8">Your Fuel Cart</h1>
+
+            <!-- Free Shipping Progress -->
+            <div class="bg-white rounded-2xl p-5 border border-gray-100 mb-6">
+                ${freeShippingDiff > 0 ? `
+                <div class="flex justify-between text-sm mb-2">
+                    <span class="text-muted">You're <strong class="text-primary">₹${freeShippingDiff.toLocaleString()}</strong> away from free shipping</span>
+                    <span class="font-semibold">₹2,499</span>
+                </div>
+                <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                    <div class="progress-fill h-full bg-primary rounded-full" style="width:${Math.min(100,(total/2499)*100)}%"></div>
+                </div>` : `
+                <div class="flex items-center gap-2 text-green-600 text-sm font-semibold">
+                    <iconify-icon icon="lucide:truck" width="18"></iconify-icon> You've unlocked free shipping!
+                </div>`}
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Cart Items -->
+                <div class="lg:col-span-2 space-y-4">
+                    ${cart.map(item => `
+                    <div class="bg-white rounded-2xl p-5 border border-gray-100 flex gap-5">
+                        <img src="${item.image}" alt="${item.name}" class="w-24 h-24 rounded-xl object-cover bg-gray-50 shrink-0 cursor-pointer" onclick="navigate('product',${item.id})">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between">
+                                <div>
+                                    <h3 class="font-semibold">${item.flavor}</h3>
+                                    <p class="text-xs text-muted mt-0.5">Mass Shake</p>
+                                </div>
+                                <button onclick="removeFromCart(${item.id})" class="text-muted hover:text-primary transition-colors p-1"><iconify-icon icon="lucide:trash-2" width="16"></iconify-icon></button>
+                            </div>
+                            <div class="flex items-center justify-between mt-3">
+                                <div class="flex items-center gap-2">
+                                    <button onclick="updateQty(${item.id},-1);navigate('cart')" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-sm font-bold transition-colors">−</button>
+                                    <span class="font-semibold text-sm w-8 text-center">${item.qty}</span>
+                                    <button onclick="updateQty(${item.id},1);navigate('cart')" class="w-8 h-8 rounded-lg bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-sm font-bold transition-colors">+</button>
+                                </div>
+                                <span class="font-bold text-lg">₹${(item.price*item.qty).toLocaleString()}</span>
+                            </div>
+                        </div>
+                    </div>`).join('')}
+                </div>
+
+                <!-- Summary -->
+                <div>
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 sticky top-28">
+                        <h3 class="font-semibold mb-4">Order Summary</h3>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between"><span class="text-muted">Subtotal</span><span class="font-semibold">₹${total.toLocaleString()}</span></div>
+                            <div class="flex justify-between"><span class="text-muted">Shipping</span><span class="font-semibold ${freeShippingDiff<=0?'text-green-600':''}">${freeShippingDiff<=0?'FREE':'₹149'}</span></div>
+                            <hr class="border-gray-100">
+                            <div class="flex justify-between text-lg"><span class="font-semibold">Total</span><span class="font-bold">₹${(total + (freeShippingDiff>0?149:0)).toLocaleString()}</span></div>
+                        </div>
+                        <button onclick="navigate('checkout')" class="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all duration-300 btn-shine mt-6">
+                            Proceed to Checkout
+                        </button>
+                        <button onclick="navigate('shop')" class="w-full text-center text-sm text-muted hover:text-primary transition-colors mt-3">
+                            Continue Shopping
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>`;
+}
+
+function renderCheckout() {
+    const total = getCartTotal();
+    const shipping = total >= 2499 ? 0 : 149;
+    const grandTotal = total + shipping;
+    return `
+    <section class="py-8 sm:py-12 bg-light min-h-screen">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="font-display text-3xl sm:text-4xl tracking-tight uppercase mb-2">Almost There, Champion</h1>
+            <p class="text-muted text-sm mb-8">Just a few more details and you're fueling up.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Form -->
+                <div class="lg:col-span-2">
+                    <form onsubmit="event.preventDefault();handleCheckout()" class="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 space-y-5">
+                        <h3 class="font-semibold text-lg mb-4">Delivery Details</h3>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Full Name</label>
+                            <input type="text" required class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm" placeholder="Your full name">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Phone</label>
+                            <input type="tel" required class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm" placeholder="+91 XXXXX XXXXX">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Delivery Address</label>
+                            <textarea required rows="3" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm resize-none" placeholder="House no., Street, Landmark"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">City</label>
+                                <input type="text" required class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm" placeholder="City">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Pincode</label>
+                                <input type="text" required class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm" placeholder="6-digit pincode">
+                            </div>
+                        </div>
+                        <hr class="border-gray-100 !my-6">
+                        <h3 class="font-semibold text-lg mb-4">Payment</h3>
+                        <div class="space-y-3">
+                            <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-xl cursor-pointer hover:border-primary transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                                <input type="radio" name="payment" value="upi" checked class="accent-primary">
+                                <iconify-icon icon="lucide:smartphone" width="18" class="text-muted"></iconify-icon>
+                                <span class="text-sm font-medium">UPI</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-xl cursor-pointer hover:border-primary transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                                <input type="radio" name="payment" value="card" class="accent-primary">
+                                <iconify-icon icon="lucide:credit-card" width="18" class="text-muted"></iconify-icon>
+                                <span class="text-sm font-medium">Credit / Debit Card</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-4 border border-gray-200 rounded-xl cursor-pointer hover:border-primary transition-colors has-[:checked]:border-primary has-[:checked]:bg-primary/5">
+                                <input type="radio" name="payment" value="cod" class="accent-primary">
+                                <iconify-icon icon="lucide:banknote" width="18" class="text-muted"></iconify-icon>
+                                <span class="text-sm font-medium">Cash on Delivery</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all duration-300 btn-shine mt-6 flex items-center justify-center gap-2">
+                            <iconify-icon icon="lucide:lock" width="16"></iconify-icon> Pay Securely · ₹${grandTotal.toLocaleString()}
+                        </button>
+                        <p class="text-center text-[11px] text-muted mt-2">🔒 Secure checkout · 256-bit encryption</p>
+                    </form>
+                </div>
+
+                <!-- Order Summary -->
+                <div>
+                    <div class="bg-white rounded-2xl p-6 border border-gray-100 sticky top-28">
+                        <h3 class="font-semibold mb-4">Your Order</h3>
+                        <div class="space-y-3 mb-4">
+                            ${cart.map(item => `
+                            <div class="flex items-center gap-3">
+                                <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover bg-gray-50">
+                                <div class="flex-1 min-w-0"><p class="text-sm font-medium truncate">${item.flavor}</p><p class="text-xs text-muted">Qty: ${item.qty}</p></div>
+                                <span class="text-sm font-semibold">₹${(item.price*item.qty).toLocaleString()}</span>
+                            </div>`).join('')}
+                        </div>
+                        <hr class="border-gray-100 mb-4">
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between"><span class="text-muted">Subtotal</span><span>₹${total.toLocaleString()}</span></div>
+                            <div class="flex justify-between"><span class="text-muted">Shipping</span><span class="${shipping===0?'text-green-600':''}">${shipping===0?'FREE':'₹149'}</span></div>
+                            <hr class="border-gray-100">
+                            <div class="flex justify-between text-lg font-bold"><span>Total</span><span>₹${grandTotal.toLocaleString()}</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>`;
+}
+
+function handleCheckout() {
+    if (cart.length === 0) { showToast('Your cart is empty!', 'error'); return; }
+    showToast('Order placed successfully! 🎉', 'success');
+    cart = [];
+    saveCart();
+    setTimeout(() => navigate('home'), 1500);
+}
+
+function renderAccount() {
+    return `
+    <section class="py-8 sm:py-12 bg-light min-h-screen">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="font-display text-3xl sm:text-4xl tracking-tight uppercase mb-2">Welcome back, Champion</h1>
+            <p class="text-muted text-sm mb-8">Manage your account and track your fuel.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer group">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors"><iconify-icon icon="lucide:package" width="22" class="text-primary"></iconify-icon></div>
+                    <h3 class="font-semibold">My Orders</h3>
+                    <p class="text-xs text-muted mt-1">Track and manage your orders</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer group">
+                    <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors"><iconify-icon icon="lucide:heart" width="22" class="text-accent"></iconify-icon></div>
+                    <h3 class="font-semibold">Saved Products</h3>
+                    <p class="text-xs text-muted mt-1">Your wishlist items</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer group">
+                    <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors"><iconify-icon icon="lucide:repeat" width="22" class="text-primary"></iconify-icon></div>
+                    <h3 class="font-semibold">Subscription</h3>
+                    <p class="text-xs text-muted mt-1">Manage auto-deliveries</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 border border-gray-100 hover:shadow-md transition-shadow cursor-pointer group">
+                    <div class="w-12 h-12 bg-accent/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors"><iconify-icon icon="lucide:user-cog" width="22" class="text-accent"></iconify-icon></div>
+                    <h3 class="font-semibold">Account Details</h3>
+                    <p class="text-xs text-muted mt-1">Update your info</p>
+                </div>
+            </div>
+
+            <!-- Recent Order -->
+            <div class="bg-white rounded-2xl border border-gray-100 p-6 sm:p-8">
+                <h3 class="font-semibold mb-6">Recent Orders</h3>
+                <div class="bg-green-50 border border-green-200 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-green-700 bg-green-100 px-2 py-0.5 rounded-full">Delivered</span>
+                            <span class="text-xs text-muted">#ELV-20261</span>
+                        </div>
+                        <p class="font-semibold text-sm">Chocolate Charge Mass Shake × 2</p>
+                        <p class="text-xs text-muted mt-0.5">Delivered on Jan 12, 2026</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold">₹4,998</p>
+                        <button class="text-primary text-xs font-semibold hover:underline mt-1">Track Order</button>
+                    </div>
+                </div>
+                <div class="bg-gray-50 border border-gray-200 rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mt-3">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="text-xs font-bold uppercase tracking-wider text-yellow-700 bg-yellow-100 px-2 py-0.5 rounded-full">In Transit</span>
+                            <span class="text-xs text-muted">#ELV-20268</span>
+                        </div>
+                        <p class="font-semibold text-sm">Mango Muscle Mass Shake × 1</p>
+                        <p class="text-xs text-muted mt-0.5">Expected delivery: Jan 20, 2026</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-bold">₹2,299</p>
+                        <button class="text-primary text-xs font-semibold hover:underline mt-1">Track Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>`;
+}
+
+function renderContact() {
+    return `
+    <section class="py-12 sm:py-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+                <div>
+                    <h1 class="font-display text-4xl sm:text-5xl tracking-tight uppercase">Let's Talk Gains</h1>
+                    <p class="mt-4 text-muted leading-relaxed">Have questions? Want to collab? We reply fast.</p>
+                    <div class="mt-8 space-y-5">
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center shrink-0"><iconify-icon icon="lucide:mail" width="20" class="text-primary"></iconify-icon></div>
+                            <div><p class="text-xs text-muted">Email</p><p class="font-semibold text-sm">hello@elevon.in</p></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center shrink-0"><iconify-icon icon="lucide:phone" width="20" class="text-primary"></iconify-icon></div>
+                            <div><p class="text-xs text-muted">Phone</p><p class="font-semibold text-sm">+91 98765 43210</p></div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center shrink-0"><iconify-icon icon="lucide:map-pin" width="20" class="text-primary"></iconify-icon></div>
+                            <div><p class="text-xs text-muted">HQ</p><p class="font-semibold text-sm">Mumbai, Maharashtra, India</p></div>
+                        </div>
+                    </div>
+                    <div class="mt-8 flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-dark/5 hover:bg-primary hover:text-white rounded-xl flex items-center justify-center transition-all"><iconify-icon icon="lucide:instagram" width="18"></iconify-icon></a>
+                        <a href="#" class="w-10 h-10 bg-dark/5 hover:bg-primary hover:text-white rounded-xl flex items-center justify-center transition-all"><iconify-icon icon="lucide:youtube" width="18"></iconify-icon></a>
+                        <a href="#" class="w-10 h-10 bg-dark/5 hover:bg-primary hover:text-white rounded-xl flex items-center justify-center transition-all"><iconify-icon icon="lucide:twitter" width="18"></iconify-icon></a>
+                    </div>
+                </div>
+                <div>
+                    <form onsubmit="event.preventDefault();handleContact()" class="bg-white rounded-2xl p-6 sm:p-8 border border-gray-100 space-y-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Name</label>
+                            <input type="text" required class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm" placeholder="Your name">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Email</label>
+                            <input type="email" required class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm" placeholder="you@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Message</label>
+                            <textarea required rows="5" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm resize-none" placeholder="What's on your mind?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white py-4 rounded-xl font-semibold text-sm tracking-wide uppercase transition-all duration-300 btn-shine flex items-center justify-center gap-2">
+                            <iconify-icon icon="lucide:send" width="16"></iconify-icon> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>`;
+}
+
+function handleContact() {
+    showToast('Message sent! We\'ll reply soon 💪', 'success');
+}
+
+// ===== REVEAL ON SCROLL =====
+function initReveal() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+    // Handle hash routing
+    const hash = window.location.hash.replace('#', '') || 'home';
+    const [page, data] = hash.split('/');
+    navigate(page, data ? parseInt(data) : undefined);
+    updateCartBadge();
+
+    window.addEventListener('hashchange', () => {
+        const h = window.location.hash.replace('#', '') || 'home';
+        const [p, d] = h.split('/');
+        navigate(p, d ? parseInt(d) : undefined);
+    });
+
+    // Header scroll behavior
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const header = document.getElementById('main-header');
+        const currentScroll = window.pageYOffset;
+        if (currentScroll > 100) {
+            header.classList.add('shadow-md');
+        } else {
+            header.classList.remove('shadow-md');
+        }
+        lastScroll = currentScroll;
+    });
+});
+
+// Keyboard shortcut: Escape to close overlays
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        document.getElementById('search-overlay').classList.add('hidden');
+        document.getElementById('mobile-menu').classList.add('hidden');
+        document.getElementById('mini-cart').classList.add('hidden');
+    }
+});
+</script>
+</body>
+</html>
